@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online chat</title>
+    <link rel="stylesheet" href="css/login.css">
+    <script type="module" src="./js/login.js"></script>
+</head>
+<body>
+    <header class="header-container">
+        <img src="images/chat-logo.svg" alt="chat logo" class="chat-header-logo">
+        <div class="chat-header-title">Online Chat</div>   
+    </header>
+    <main class="main-container">
+        <form method="POST" class="authorization-form">
+            <div class="username-input-container">
+                <label for="username">Username</label>
+                <input id="username" class="username-input" required type="text" name="username" placeholder="Value" autocapitalize="off" autocomplete="off"/>
+            </div>
+            <button type="submit" class="btn-login" disabled>Join</button>
+        </form>
+    </main> 
+</body>
+</html>

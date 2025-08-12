@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="./css/main.css">
+  <link rel="stylesheet" href="./css/chat.css">
   <title>Online Chat</title>
+  <script type="module" src="./js/index.js"></script>
 </head>
 <body>
   <header class="header-container">
@@ -12,50 +13,65 @@
       <img src="images/chat-logo.svg" alt="chat logo">
       <div class="chat-header-title">Online Chat</div>   
     </div>
+    <div class="header-menu">
+      <svg width="19" height="4" viewBox="0 0 19 4" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3.07422 2C3.07422 2.40252 2.92853 2.77918 2.68457 3.04883C2.44229 3.31644 2.1262 3.45506 1.80957 3.45508C1.57236 3.45508 1.33513 3.37763 1.12793 3.22461C0.919958 3.07102 0.750557 2.84659 0.648438 2.57422C0.54626 2.30157 0.518656 1.99851 0.571289 1.70605C0.623946 1.41378 0.753108 1.15174 0.93457 0.951172C1.11549 0.751353 1.33883 0.62189 1.57324 0.570312C1.80721 0.518875 2.05097 0.544716 2.27539 0.647461C2.50072 0.750645 2.70204 0.930036 2.84766 1.1709C2.99349 1.41215 3.07422 1.7008 3.07422 2ZM10.7646 2C10.7646 2.40252 10.619 2.77918 10.375 3.04883C10.1327 3.31644 9.81664 3.45508 9.5 3.45508C9.26278 3.45508 9.02556 3.37763 8.81836 3.22461C8.61039 3.07102 8.44098 2.84659 8.33887 2.57422C8.23669 2.30157 8.20909 1.99851 8.26172 1.70605C8.31437 1.41378 8.44354 1.15174 8.625 0.951172C8.80591 0.751353 9.02927 0.621898 9.26367 0.570312C9.49764 0.518875 9.7414 0.544716 9.96582 0.647461C10.1912 0.750642 10.3925 0.930022 10.5381 1.1709C10.6839 1.41216 10.7646 1.70079 10.7646 2ZM18.4287 2.29395C18.3761 2.58622 18.2469 2.84826 18.0654 3.04883C17.8845 3.24865 17.6612 3.37811 17.4268 3.42969C17.1928 3.48112 16.949 3.45528 16.7246 3.35254C16.4993 3.24935 16.298 3.06996 16.1523 2.8291C16.0065 2.58785 15.9258 2.2992 15.9258 2C15.9258 1.59748 16.0715 1.22082 16.3154 0.951172C16.5577 0.683555 16.8738 0.544935 17.1904 0.544922C17.4276 0.544922 17.6649 0.622371 17.8721 0.775391C18.08 0.928981 18.2494 1.15341 18.3516 1.42578C18.4537 1.69843 18.4813 2.00149 18.4287 2.29395Z" fill="white" stroke="white" stroke-width="1.09"/>
+      </svg>
+    </div>
+    <ul class="header-menu-list">
+      <li class="menu-item edit_name">Edit name</li>
+      <li class="menu-item logout">Logout</li>
+    </ul>
   </header>
 
   <main class="main-container">
     <div class="chat-container">
-      <!-- <template> -->
-      <div class="date-label">1 Feb 2025</div>
-      
-      <div class="message interlocutor">
-        <div class="message-header">
-          <div class="message-username">Junior</div>
-          <div class="message-menu">⋯</div>
-        </div> 
-        <p class="message-content">Hey, quick question - got any SQL experience?</p>
-        <div class="message-time">13:40</div>
-      </div>
-
-      <div class="message user">
-        <div class="message-header">
-          <div class="message-username">Senior</div>
-          <div class="message-menu">⋯</div>
-        </div> 
-        <p class="message-content">
-          Yes, I’ve worked with “ess-queue-ell” for about a year.<br><br>
-          You know, that’s actually a common topic in tech interviews. Both “ess-queue-ell” and “sequel” are correct.<br><br>
-          Depends where you are:<br>
-          • In North America, especially in Silicon Valley, “sequel” is super common<br>
-          • Europeans typically say “ess-queue-ell”
-        </p>
-        <div class="message-time">13:45</div>
-      </div>
-
-      <!-- </template> -->
-      
+      <template id="message-template">      
+        <article class="message" data-user_id="0" data-message_id="0">
+          <div class="message-header">
+            <div class="message-username">Guest</div>
+            <div class="message-menu">
+              <svg width="16" height="3" viewBox="0 0 19 4" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3.07422 2C3.07422 2.40252 2.92853 2.77918 2.68457 3.04883C2.44229 3.31644 2.1262 3.45506 1.80957 3.45508C1.57236 3.45508 1.33513 3.37763 1.12793 3.22461C0.919958 3.07102 0.750557 2.84659 0.648438 2.57422C0.54626 2.30157 0.518656 1.99851 0.571289 1.70605C0.623946 1.41378 0.753108 1.15174 0.93457 0.951172C1.11549 0.751353 1.33883 0.62189 1.57324 0.570312C1.80721 0.518875 2.05097 0.544716 2.27539 0.647461C2.50072 0.750645 2.70204 0.930036 2.84766 1.1709C2.99349 1.41215 3.07422 1.7008 3.07422 2ZM10.7646 2C10.7646 2.40252 10.619 2.77918 10.375 3.04883C10.1327 3.31644 9.81664 3.45508 9.5 3.45508C9.26278 3.45508 9.02556 3.37763 8.81836 3.22461C8.61039 3.07102 8.44098 2.84659 8.33887 2.57422C8.23669 2.30157 8.20909 1.99851 8.26172 1.70605C8.31437 1.41378 8.44354 1.15174 8.625 0.951172C8.80591 0.751353 9.02927 0.621898 9.26367 0.570312C9.49764 0.518875 9.7414 0.544716 9.96582 0.647461C10.1912 0.750642 10.3925 0.930022 10.5381 1.1709C10.6839 1.41216 10.7646 1.70079 10.7646 2ZM18.4287 2.29395C18.3761 2.58622 18.2469 2.84826 18.0654 3.04883C17.8845 3.24865 17.6612 3.37811 17.4268 3.42969C17.1928 3.48112 16.949 3.45528 16.7246 3.35254C16.4993 3.24935 16.298 3.06996 16.1523 2.8291C16.0065 2.58785 15.9258 2.2992 15.9258 2C15.9258 1.59748 16.0715 1.22082 16.3154 0.951172C16.5577 0.683555 16.8738 0.544935 17.1904 0.544922C17.4276 0.544922 17.6649 0.622371 17.8721 0.775391C18.08 0.928981 18.2494 1.15341 18.3516 1.42578C18.4537 1.69843 18.4813 2.00149 18.4287 2.29395Z" fill="black" stroke="black" stroke-width="1.09"/>
+              </svg> 
+            </div>
+          </div> 
+          <p class="message-content">Hello</p>
+          <div class="message-time">13:40</div>
+        </article>
+      </template>  
     </div>
-    <div class="input-container">
-      <textarea class="input-textarea" rows="1" placeholder="Write a message..."></textarea>
-      <button class="btn-send">
-        <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
-          <path d="M34.8522 17.4802L1.24284 0.629307C1.10623 0.561003 0.949538 0.544932 0.800877 0.581093C0.635885 0.621881 0.493778 0.726385 0.405672 0.871724C0.317565 1.01706 0.290638 1.19139 0.330787 1.35654L3.79418 15.5074C3.84641 15.7204 4.00311 15.8931 4.21204 15.9614L10.1464 17.9985L4.21606 20.0356C4.00713 20.1079 3.85043 20.2766 3.80222 20.4896L0.330787 34.6606C0.294627 34.8092 0.310698 34.9659 0.379002 35.0985C0.535698 35.4159 0.921413 35.5445 1.24284 35.3878L34.8522 18.6333C34.9768 18.5731 35.0772 18.4686 35.1415 18.3481C35.2982 18.0266 35.1696 17.6409 34.8522 17.4802ZM4.29239 30.6347L6.31338 22.3739L18.1741 18.3039C18.2665 18.2717 18.3428 18.1994 18.375 18.103C18.4312 17.9342 18.3428 17.7534 18.1741 17.6931L6.31338 13.6271L4.30043 5.3985L29.5326 18.0507L4.29239 30.6347Z" fill="#456288"/>
+    
+    <section id="message-section">
+      <form method="POST" class="message-form" action="/">
+        <input type="hidden" name="username" value="guest" />
+        <textarea class="input-textarea" name="text" rows="1" placeholder="Write a message..."></textarea>
+        <button class="btn-send deactivated">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <path d="M34.8522 17.4802L1.24284 0.629307C1.10623 0.561003 0.949538 0.544932 0.800877 0.581093C0.635885 0.621881 0.493778 0.726385 0.405672 0.871724C0.317565 1.01706 0.290638 1.19139 0.330787 1.35654L3.79418 15.5074C3.84641 15.7204 4.00311 15.8931 4.21204 15.9614L10.1464 17.9985L4.21606 20.0356C4.00713 20.1079 3.85043 20.2766 3.80222 20.4896L0.330787 34.6606C0.294627 34.8092 0.310698 34.9659 0.379002 35.0985C0.535698 35.4159 0.921413 35.5445 1.24284 35.3878L34.8522 18.6333C34.9768 18.5731 35.0772 18.4686 35.1415 18.3481C35.2982 18.0266 35.1696 17.6409 34.8522 17.4802ZM4.29239 30.6347L6.31338 22.3739L18.1741 18.3039C18.2665 18.2717 18.3428 18.1994 18.375 18.103C18.4312 17.9342 18.3428 17.7534 18.1741 17.6931L6.31338 13.6271L4.30043 5.3985L29.5326 18.0507L4.29239 30.6347Z" fill="#456288"/>
           </svg>
-      </button>
-    </div>
+        </button>
+      </form>
+    </section>
   </main>
 
-<script src="./js/index.js"></script>
+  <div id="message-menu-dialog" class="message-menu-dialog hidden">
+    <div class="message-menu-option option-delete">Delete messsage</div>
+  </div>
+
+  <div id="modal-edit_name-container" class="modal-edit_name-container hidden">
+    <form method="POST" class="edit_name-form">
+      <div class="edit_name-input-container">
+        <label for="edit_name">New username</label>
+        <input id="edit_name" class="edit_name-input" required type="text" name="edit_name" placeholder="Value" autocapitalize="off" autocomplete="off">
+      </div>
+      <div class="modal-buttons">
+        <button type="reset" id="edit_name-cancel-button">Cancel</button>
+        <button type="submit" id="edit_name-save-button">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- <script src="./js/chat.js"></script> -->
 </body>
 </html>

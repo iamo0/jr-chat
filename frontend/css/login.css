@@ -1,0 +1,135 @@
+:root {
+    --general-border-radius: 5px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    font-size: 16px;
+}
+
+body {
+    margin: 0;
+    height: max(100vh, 400px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center;
+    padding-bottom: 20vh;  /*Для соблюдения правила оптического центра*/
+    background: radial-gradient(circle at center, #5a006e, #1b0033);
+    font-family: sans-serif;
+}
+
+.header-container {
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.chat-header-logo {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 15px;
+}
+
+.chat-header-title {
+    font-size: 2rem;
+    font-weight: bold;
+    color: white;
+}
+
+.main-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.authorization-form {
+    width: min(90vw, 460px);
+    min-width: 300px;
+    background-color: white;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 30px;
+    border: #160211 1px solid;
+    border-radius: var(--general-border-radius);
+}
+
+.username-input-container{
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.username-input-container label{
+    color: #1B2B41B0;
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.username-input {
+    font-size: 1.2rem;
+    padding: 10px 10px;
+    border: none;
+    border-radius: var(--general-border-radius);
+    color: #16021180;
+    background-color: #1A38601A;
+}
+
+.username-input::placeholder {
+    color: #16021180;
+}
+
+.btn-login {
+    cursor: pointer;
+    color: white;
+    background-color: #160211;
+    border: none;
+    border-radius: var(--general-border-radius);
+    padding: 10px;
+    font-weight: 600;
+    font-size: 1.25rem;
+    transition: transform 0.2s ease-in-out;
+}
+
+.btn-login:hover {
+    transform: scale(1.05);
+}
+
+.btn-login:active {
+    transform: scale(0.95);
+}
+
+@media (max-width: 576px) { 
+    html {
+        font-size: 14px;
+    }
+
+    .header-container {
+        margin-bottom: 15px;
+    }
+
+    .chat-header-logo {
+        width: 50px;
+        height: 50px;
+        margin-bottom: 10px;
+    }
+
+    .authorization-form {
+        padding: 35px 25px;
+    }
+
+    .username-input-container {
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-height: 500px) {
+    body {
+        padding-bottom: 10vh;
+    }
+}
